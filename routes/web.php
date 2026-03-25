@@ -13,8 +13,14 @@ use App\Http\Middleware\LogAcessoMiddleware;
 |
 */
 
-Route::get('/', [App\Http\Controllers\Principal::class, 'home'])->name('pagina-inicial');
-Route::get('/sobre', [App\Http\Controllers\Sobre::class, 'about'])->name('pagina-sobre');
+Route::get('/', [App\Http\Controllers\Principal::class, 'principal']);
+
+Route::get('/somar/{p1}/{p2}', [App\Http\Controllers\Principal::class, 'somar']);
+Route::get('/subtrair/{p1}/{p2}', [App\Http\Controllers\Principal::class, 'subtrair']);
+Route::get('/multiplicar/{p1}/{p2}', [App\Http\Controllers\Principal::class, 'multiplicar']);
+Route::get('/dividir/{p1}/{p2}', [App\Http\Controllers\Principal::class, 'dividir']);
+
+Route::get('/produto/listar', [App\Http\Controllers\Produto::class, 'listar']);
 
 
 
